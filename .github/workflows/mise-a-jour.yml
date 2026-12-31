@@ -1,0 +1,28 @@
+# Vérifie qu'une ancienne version trouve, contrôle et installe la version publiée.
+name: Essai de mise à jour
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - uses: Swatinem/rust-cache@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run tauri build --no-bundle --config src-tauri/maj.conf.json
+      - shell: pwsh
+        timeout-minutes: 6
+        run: |
+          bun add --no-save puppeteer-core
+          Start-Process target/release/camu-cartes.exe
+          bun scripts/essai-maj.mjs
+          if ($LASTEXITCODE) { exit 1 }
+          $exe = "$env:LOCALAPPDATA\CAMU Cartes\camu-cartes.exe"
+          for ($i = 0; $i -lt 40 -and !(Test-Path $exe); $i++) { Start-Sleep 2 }
+          Start-Sleep 5
+          $v = (Get-Item $exe).VersionInfo.ProductVersion
+          $attendu = (Invoke-RestMethod https://github.com/like2300/camu-cartes/releases/latest/download/latest.json).version
+          Write-Host "Version installée : $v, version publiée : $attendu"
+          if (!$v.StartsWith($attendu)) { exit 1 }

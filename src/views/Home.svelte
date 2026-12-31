@@ -95,7 +95,7 @@
   .bars small { font-size: 11px; color: var(--sub); margin-top: 5px }
   .none { margin: auto }
   .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px }
-  .flow button { display: grid; justify-items: start; text-align: left; padding: 14px 16px; transition: .15s }
+  .flow button { display: grid; justify-items: start; align-content: start; text-align: left; padding: 14px 16px; transition: .15s }
   .flow button:hover { background: var(--hover) } .flow button:active { scale: .985 }
   .flow i { width: 22px; height: 4px; border-radius: 2px; background: var(--c); margin-bottom: 8px }
   .flow strong { font-size: 26px; font-weight: 600; line-height: 1.2 }
