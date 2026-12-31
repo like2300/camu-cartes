@@ -1,0 +1,14 @@
+{
+  "identifier": "mobile",
+  "description": "Lecture du QR code",
+  "platforms": [
+    "android"
+  ],
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:app:allow-register-listener",
+    "barcode-scanner:default"
+  ]
+}

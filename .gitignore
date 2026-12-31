@@ -1,0 +1,22 @@
+node_modules/
+dist/
+target/
+.secrets/
+*.jks
+*.keystore
+keystore.properties
+*.key
+.env*
+# Données réelles : jamais dans le dépôt
+*.db
+*.db-*
+*.xlsx
+*.xls
+*.csv
+*.docx
+CAMU_*.json
+CAMU_Gestion_Cartes*.html
+/release/
+/.cache/
+/src-tauri/gen/schemas/
+/essai/
