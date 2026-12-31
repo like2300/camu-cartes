@@ -4,7 +4,9 @@ let b
 for (let i = 0; !b; i++) {
   try { b = await p.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null }) } catch (e) { if (i > 20) throw e; await wait(2000) }
 }
-const g = (await b.pages())[0]
+let g
+while (!(g = (await b.pages())[0])) await wait(500)
+await g.waitForFunction(() => window.__TAURI_INTERNALS__ && document.querySelector('button'), { timeout: 30000 })
 const run = (cmd) => g.evaluate((cmd) => window.__TAURI_INTERNALS__.invoke(cmd), cmd)
 console.log('Version de départ :', (await run('info')).version)
 const u = await run('update_check')
