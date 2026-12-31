@@ -6,7 +6,11 @@ const screen = async (name) => {
   await wait(1300)
   execFileSync('powershell', ['-NoProfile', '-Command', `Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object Drawing.Bitmap $b.Width,$b.Height; [Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location,[Drawing.Point]::Empty,$b.Size); $i.Save("$PWD\\essai\\${name}.png")`])
 }
-const b = await p.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null })
+await screen('0-ouverture')
+let b
+for (let i = 0; !b; i++) {
+  try { b = await p.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null }) } catch (e) { if (i > 20) throw e; await wait(2000) }
+}
 const g = (await b.pages())[0]
 const errors = []
 g.on('pageerror', (e) => errors.push(e.message))
